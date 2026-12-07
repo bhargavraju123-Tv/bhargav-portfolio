@@ -30,15 +30,26 @@ export default function Footer() {
               >
                 <i className="bi bi-linkedin"></i>
               </a>
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="icon-link"
-                aria-label="GitHub"
-              >
-                <i className="bi bi-github"></i>
-              </a>
+              {personalInfo.github ? (
+                <a
+                  href={personalInfo.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="icon-link"
+                  aria-label="GitHub"
+                >
+                  <i className="bi bi-github"></i>
+                </a>
+              ) : (
+                <span
+                  className="icon-link"
+                  title="GitHub link will be updated soon"
+                  aria-label="GitHub (link not yet available)"
+                  style={{ opacity: 0.35, cursor: "default", pointerEvents: "none" }}
+                >
+                  <i className="bi bi-github"></i>
+                </span>
+              )}
               <a
                 href={`mailto:${personalInfo.email}`}
                 className="icon-link"
@@ -85,10 +96,10 @@ export default function Footer() {
               <i className="bi bi-envelope me-1"></i>
               {personalInfo.email}
             </a>
-            <a href={`tel:${personalInfo.phone}`} className="footer-nav-link mt-1">
+            <span className="footer-nav-link mt-1" style={{ cursor: "default" }}>
               <i className="bi bi-telephone me-1"></i>
               {personalInfo.phone}
-            </a>
+            </span>
           </div>
         </div>
 
@@ -99,9 +110,9 @@ export default function Footer() {
             © {year} T.V. Bhargav Raju. All rights reserved.
           </p>
           <p className="footer-made-with mb-0">
-            Built with{" "}
+            Built in Anantapur, Andhra Pradesh with{" "}
             <i className="bi bi-heart-fill"></i>
-            {" "}using React + Vite + Bootstrap 5
+            {" "}· @bhargavraj73 · React + Vite + Bootstrap 5
           </p>
         </div>
       </div>

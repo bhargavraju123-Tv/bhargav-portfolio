@@ -49,14 +49,8 @@ function ProjectModal({ project, onClose }) {
                 <img
                   src={project.image}
                   alt={`${project.title} screenshot`}
-                  style={{ width: "100%", height: "240px", objectFit: "cover", filter: project.id === 2 ? "blur(0)" : "none" }}
+                  style={{ width: "100%", height: "240px", objectFit: "cover" }}
                 />
-                {project.id === 2 && (
-                  <p className="font-mono p-2 mb-0" style={{ fontSize: "0.65rem", color: "var(--muted)", background: "var(--bg-navbar)" }}>
-                    <i className="bi bi-info-circle me-1"></i>
-                    Note: Any personal information visible in the screenshot has been noted — please supply a clean screenshot for a production deployment.
-                  </p>
-                )}
               </div>
             ) : (
               <div

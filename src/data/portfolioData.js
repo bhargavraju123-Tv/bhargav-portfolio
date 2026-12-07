@@ -2,6 +2,8 @@
 // PORTFOLIO DATA — T.V. BHARGAV RAJU
 // ============================================================
 
+const BASE = import.meta.env.BASE_URL;
+
 export const personalInfo = {
   name: "T.V. BHARGAV RAJU",
   firstName: "BHARGAV",
@@ -19,10 +21,8 @@ export const personalInfo = {
   // Phone is intentionally masked for privacy — do NOT store the full number here
   phone: "+91 8686XXXXXX",
   linkedin: "https://linkedin.com/in/bhargav-raju-2731a0317",
-  // GitHub URL — set to null to hide link until a valid public profile URL is confirmed
-  // Update this value once you confirm the correct public GitHub username
-  github: null,
-  resumePath: "/resume.pdf", // Masked resume PDF placed in public/resume.pdf
+  github: "https://github.com/bhargavraju123-tv",
+  resumePath: `${BASE}resume.pdf`, // Masked resume PDF placed in public/resume.pdf
 };
 
 export const education = [
@@ -121,16 +121,16 @@ export const projects = [
   {
     id: 1,
     title: "Cloud-Based Smart Document Organizer",
-    subtitle: "Semantic Search & Document Summarization",
-    status: "Developing",
-    statusColor: "warning",
+    subtitle: "Semantic Search & Document Summarization (Final Year Project)",
+    status: "Completed",
+    statusColor: "success",
     description:
-      "Developing an intelligent document management platform that enables users to upload, organize, search and interact with PDF documents. Integrates semantic search, vector-based document retrieval and AI-powered summarization to improve document discovery and information access.",
+      "Built an intelligent document management platform that enables users to upload, organize, search and interact with PDF documents. Integrates semantic search, vector-based document retrieval and AI-powered summarization to improve document discovery and information access.",
     longDescription:
       "This platform is built to solve the challenge of finding relevant information across large collections of PDF documents. By combining Spring Boot on the backend with Qdrant for vector-based semantic search and Ollama for local AI-powered summarization, documents can be queried in natural language rather than by exact keywords.\n\nAWS deployment (EC2, S3, RDS) is planned as the next phase of the project.",
     technologies: ["React.js", "Bootstrap", "Java", "Spring Boot", "MySQL", "Qdrant", "LangChain4j", "Ollama", "Apache PDFBox"],
     cloudTech: ["AWS EC2 (Planned)", "AWS S3 (Planned)", "AWS RDS (Planned)"],
-    image: null,
+    image: `${BASE}images/projects/smart-document-organizer.jpg`,
     liveUrl: "https://bhargavraju123-tv.github.io/semantic_cloudProject/",
     githubUrl: null,
     gradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)",
@@ -146,7 +146,7 @@ export const projects = [
       "A client-side banking simulation that demonstrates frontend development skills using HTML, CSS and JavaScript. All transaction data is persisted using the browser's Local Storage API, enabling a persistent session without any backend infrastructure.",
     technologies: ["HTML", "CSS", "JavaScript", "Local Storage"],
     cloudTech: [],
-    image: "/images/projects/bank-account-simulation.png",
+    image: `${BASE}images/projects/bank-account-simulation.png`,
     liveUrl: null,
     githubUrl: null,
     gradient: "linear-gradient(135deg, #0d1b0d 0%, #0a1f0a 50%, #0d2b0d 100%)",
@@ -162,7 +162,7 @@ export const projects = [
       "This project demonstrates applied networking knowledge through a comprehensive campus network simulation. The topology includes a cloud email server, main campus router, Layer 3 switch and multiple departmental network segments — all configured and tested virtually.\n\nThis is a virtual simulation exercise, not a physical network installation.",
     technologies: ["Cisco Packet Tracer", "TCP/IP", "Subnetting", "VLANs", "Routing", "Switching"],
     cloudTech: [],
-    image: "/images/projects/campus-network-topology.png",
+    image: `${BASE}images/projects/campus-network-topology.png`,
     liveUrl: null,
     githubUrl: null,
     gradient: "linear-gradient(135deg, #1a0d1a 0%, #1f0a1a 50%, #2b0d1a 100%)",
@@ -177,7 +177,7 @@ export const certifications = [
     issuerShort: "Oracle",
     date: "June 22, 2026",
     credentialId: "103207411JAVA8OJA",
-    pdfPath: "/certificates/oracle-java-foundations-associate.pdf",
+    pdfPath: `${BASE}certificates/oracle-java-foundations-associate.pdf`,
     icon: "patch-check-fill",
     color: "#F80000",
     bgColor: "#1a0d0d",
@@ -189,7 +189,7 @@ export const certifications = [
     issuerShort: "Cisco",
     date: "August 25, 2025",
     credentialId: null,
-    pdfPath: "/certificates/cisco-exploring-networking-packet-tracer.pdf",
+    pdfPath: `${BASE}certificates/cisco-exploring-networking-packet-tracer.pdf`,
     icon: "patch-check-fill",
     color: "#1BA0D7",
     bgColor: "#0d141a",
@@ -201,7 +201,7 @@ export const certifications = [
     issuerShort: "Cisco",
     date: "August 25, 2025",
     credentialId: null,
-    pdfPath: "/certificates/cisco-getting-started-packet-tracer.pdf",
+    pdfPath: `${BASE}certificates/cisco-getting-started-packet-tracer.pdf`,
     icon: "patch-check-fill",
     color: "#1BA0D7",
     bgColor: "#0d141a",

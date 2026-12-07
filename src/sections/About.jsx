@@ -96,8 +96,8 @@ export default function About() {
                 <div className="about-info-card">
                   <i className="bi bi-geo-alt-fill about-info-icon"></i>
                   <div>
-                    <span className="about-info-label">LOCATION</span>
-                    <span className="about-info-value">Chennai, India</span>
+                    <span className="about-info-label">HOMETOWN</span>
+                    <span className="about-info-value">Anantapur, Andhra Pradesh</span>
                   </div>
                 </div>
               </div>

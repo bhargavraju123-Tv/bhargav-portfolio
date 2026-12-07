@@ -91,15 +91,26 @@ export default function Hero() {
               >
                 <i className="bi bi-linkedin"></i>
               </a>
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="icon-link"
-                aria-label="GitHub profile"
-              >
-                <i className="bi bi-github"></i>
-              </a>
+              {personalInfo.github ? (
+                <a
+                  href={personalInfo.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="icon-link"
+                  aria-label="GitHub profile"
+                >
+                  <i className="bi bi-github"></i>
+                </a>
+              ) : (
+                <span
+                  className="icon-link"
+                  title="GitHub link will be updated soon"
+                  aria-label="GitHub (link not yet available)"
+                  style={{ opacity: 0.35, cursor: "default", pointerEvents: "none" }}
+                >
+                  <i className="bi bi-github"></i>
+                </span>
+              )}
               <a
                 href={`mailto:${personalInfo.email}`}
                 className="icon-link"

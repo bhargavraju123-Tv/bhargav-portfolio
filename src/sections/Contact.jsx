@@ -1,42 +1,6 @@
 import { personalInfo } from "../data/portfolioData";
 import { useScrollReveal, useCopyToClipboard } from "../hooks";
 
-function ContactCard({ href, icon, label, value, external }) {
-  const { ref, visible } = useScrollReveal();
-
-  const Tag = href ? "a" : "div";
-  const props = href
-    ? {
-        href,
-        ...(external ? { target: "_blank", rel: "noopener noreferrer" } : {}),
-      }
-    : {};
-
-  return (
-    <div
-      ref={ref}
-      className={`reveal ${visible ? "visible" : ""}`}
-    >
-      <Tag className="contact-card" {...props}>
-        <div className="contact-icon-wrap">
-          <i className={`bi bi-${icon}`}></i>
-        </div>
-        <div>
-          <span className="contact-label">{label}</span>
-          <span className="contact-value">{value}</span>
-        </div>
-        {href && (
-          <i
-            className="bi bi-arrow-up-right ms-auto"
-            style={{ color: "var(--muted)", fontSize: "0.9rem" }}
-            aria-hidden="true"
-          ></i>
-        )}
-      </Tag>
-    </div>
-  );
-}
-
 export default function Contact() {
   const { ref, visible } = useScrollReveal();
   const { copied, copy } = useCopyToClipboard();
@@ -74,20 +38,41 @@ export default function Contact() {
               >
                 <i className="bi bi-linkedin"></i>
               </a>
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="icon-link"
-                aria-label="GitHub"
-                style={{ width: "48px", height: "48px", fontSize: "1.3rem" }}
-              >
-                <i className="bi bi-github"></i>
-              </a>
+
+              {/* GitHub: only render as a link when a valid URL is configured */}
+              {personalInfo.github ? (
+                <a
+                  href={personalInfo.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="icon-link"
+                  aria-label="GitHub"
+                  style={{ width: "48px", height: "48px", fontSize: "1.3rem" }}
+                >
+                  <i className="bi bi-github"></i>
+                </a>
+              ) : (
+                <span
+                  className="icon-link"
+                  title="GitHub link will be updated soon"
+                  aria-label="GitHub (link not yet available)"
+                  style={{
+                    width: "48px",
+                    height: "48px",
+                    fontSize: "1.3rem",
+                    opacity: 0.35,
+                    cursor: "default",
+                    pointerEvents: "none",
+                  }}
+                >
+                  <i className="bi bi-github"></i>
+                </span>
+              )}
+
               <a
                 href={`mailto:${personalInfo.email}`}
                 className="icon-link"
-                aria-label="Email"
+                aria-label="Send email"
                 style={{ width: "48px", height: "48px", fontSize: "1.3rem" }}
               >
                 <i className="bi bi-envelope-fill"></i>
@@ -98,9 +83,10 @@ export default function Contact() {
           {/* Right: Contact cards */}
           <div className="col-lg-7">
             <div className="d-flex flex-column gap-3">
+
               {/* Email with copy */}
               <div className={`reveal delay-1 ${visible ? "visible" : ""}`}>
-                <div className="contact-card">
+                <div className="contact-card flex-wrap">
                   <div className="contact-icon-wrap">
                     <i className="bi bi-envelope-fill"></i>
                   </div>
@@ -108,7 +94,7 @@ export default function Contact() {
                     <span className="contact-label">EMAIL</span>
                     <span className="contact-value">{personalInfo.email}</span>
                   </div>
-                  <div className="d-flex gap-2 ms-auto flex-shrink-0">
+                  <div className="d-flex flex-wrap gap-2 ms-auto flex-shrink-0">
                     {copied ? (
                       <span className="copy-success">
                         <i className="bi bi-check2-circle"></i>
@@ -126,6 +112,17 @@ export default function Contact() {
                       </button>
                     )}
                     <a
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-ghost"
+                      style={{ padding: "0.4rem 0.75rem", fontSize: "0.78rem" }}
+                      aria-label="Compose in Gmail"
+                    >
+                      <i className="bi bi-envelope-open"></i>
+                      Gmail
+                    </a>
+                    <a
                       href={`mailto:${personalInfo.email}`}
                       className="btn-accent"
                       style={{ padding: "0.4rem 0.75rem", fontSize: "0.78rem" }}
@@ -138,9 +135,9 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Phone */}
+              {/* Phone — displayed as plain text, NO tel: link (masked number) */}
               <div className={`reveal delay-2 ${visible ? "visible" : ""}`}>
-                <a href={`tel:${personalInfo.phone}`} className="contact-card" style={{ textDecoration: "none" }}>
+                <div className="contact-card">
                   <div className="contact-icon-wrap">
                     <i className="bi bi-telephone-fill"></i>
                   </div>
@@ -148,8 +145,14 @@ export default function Contact() {
                     <span className="contact-label">PHONE</span>
                     <span className="contact-value">{personalInfo.phone}</span>
                   </div>
-                  <i className="bi bi-arrow-up-right ms-auto" style={{ color: "var(--muted)", fontSize: "0.9rem" }} aria-hidden="true"></i>
-                </a>
+                  <span
+                    className="ms-auto font-mono"
+                    style={{ fontSize: "0.65rem", color: "var(--muted)" }}
+                    aria-hidden="true"
+                  >
+                    masked
+                  </span>
+                </div>
               </div>
 
               {/* LinkedIn */}
@@ -168,29 +171,67 @@ export default function Contact() {
                     <span className="contact-label">LINKEDIN</span>
                     <span className="contact-value">bhargav-raju-2731a0317</span>
                   </div>
-                  <i className="bi bi-arrow-up-right ms-auto" style={{ color: "var(--muted)", fontSize: "0.9rem" }} aria-hidden="true"></i>
+                  <i
+                    className="bi bi-arrow-up-right ms-auto"
+                    style={{ color: "var(--muted)", fontSize: "0.9rem" }}
+                    aria-hidden="true"
+                  ></i>
                 </a>
               </div>
 
-              {/* GitHub */}
-              <div className={`reveal delay-4 ${visible ? "visible" : ""}`}>
-                <a
-                  href={personalInfo.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact-card"
-                  style={{ textDecoration: "none" }}
-                >
-                  <div className="contact-icon-wrap">
-                    <i className="bi bi-github"></i>
+              {/* GitHub — only show as a clickable card when a valid URL is configured */}
+              {personalInfo.github ? (
+                <div className={`reveal delay-4 ${visible ? "visible" : ""}`}>
+                  <a
+                    href={personalInfo.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-card"
+                    style={{ textDecoration: "none" }}
+                  >
+                    <div className="contact-icon-wrap">
+                      <i className="bi bi-github"></i>
+                    </div>
+                    <div>
+                      <span className="contact-label">GITHUB</span>
+                      <span className="contact-value">
+                        {personalInfo.github.replace("https://github.com/", "")}
+                      </span>
+                    </div>
+                    <i
+                      className="bi bi-arrow-up-right ms-auto"
+                      style={{ color: "var(--muted)", fontSize: "0.9rem" }}
+                      aria-hidden="true"
+                    ></i>
+                  </a>
+                </div>
+              ) : (
+                /* GitHub card shown as disabled/coming-soon when URL is null */
+                <div className={`reveal delay-4 ${visible ? "visible" : ""}`}>
+                  <div
+                    className="contact-card"
+                    style={{ opacity: 0.45, cursor: "default" }}
+                    title="GitHub profile link will be updated soon"
+                    aria-label="GitHub — link not yet available"
+                  >
+                    <div
+                      className="contact-icon-wrap"
+                      style={{ opacity: 0.6 }}
+                    >
+                      <i className="bi bi-github"></i>
+                    </div>
+                    <div>
+                      <span className="contact-label">GITHUB</span>
+                      <span
+                        className="contact-value font-mono"
+                        style={{ fontSize: "0.78rem", color: "var(--muted)" }}
+                      >
+                        Link will be updated soon
+                      </span>
+                    </div>
                   </div>
-                  <div>
-                    <span className="contact-label">GITHUB</span>
-                    <span className="contact-value">bhargavraju123Tv</span>
-                  </div>
-                  <i className="bi bi-arrow-up-right ms-auto" style={{ color: "var(--muted)", fontSize: "0.9rem" }} aria-hidden="true"></i>
-                </a>
-              </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
